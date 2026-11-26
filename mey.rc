@@ -1,0 +1,40 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+1 RT_MANIFEST "mey.manifest"
+IDI_MEY ICON "assets/mey.ico"
+IDI_MEY_ACTIVE ICON "assets/mey-active.ico"
+
+IDD_SETTINGS DIALOGEX 0, 0, 292, 273
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "Mey Settings"
+FONT 9, "Segoe UI"
+BEGIN
+    GROUPBOX    "Mouse controls", -1, 10, 8, 272, 124
+    LTEXT       "Cursor &speed", -1, 20, 24, 80, 10
+    CONTROL     "", IDC_SPEED, "msctls_trackbar32", WS_TABSTOP | TBS_NOTICKS, 101, 20, 137, 20
+    RTEXT       "", IDC_SPEED_VALUE, 242, 24, 28, 10
+    LTEXT       "Cursor &acceleration", -1, 20, 47, 80, 10
+    CONTROL     "", IDC_ACCELERATION, "msctls_trackbar32", WS_TABSTOP | TBS_NOTICKS, 101, 43, 137, 20
+    RTEXT       "", IDC_ACCELERATION_VALUE, 242, 47, 28, 10
+    LTEXT       "Cursor as&pect ratio", -1, 20, 70, 80, 10
+    COMBOBOX    IDC_CURSOR_ASPECT_RATIO, 101, 67, 85, 65, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT       "Sc&roll speed", -1, 20, 94, 80, 10
+    CONTROL     "", IDC_SCROLL_SPEED, "msctls_trackbar32", WS_TABSTOP | TBS_NOTICKS, 101, 90, 137, 20
+    RTEXT       "", IDC_SCROLL_SPEED_VALUE, 242, 94, 28, 10
+    LTEXT       "Preview changes in Mouse Mode (Left Ctrl + Left Alt + M).", -1, 20, 116, 250, 10
+
+    AUTOCHECKBOX "Start with &Windows", IDC_STARTUP, 10, 141, 270, 13, WS_TABSTOP
+    LTEXT       "Mouse Mode starts off each time Mey opens.", -1, 22, 157, 249, 11
+
+    GROUPBOX    "Turn off Mouse Mode in games", -1, 10, 175, 272, 62
+    LTEXT       "Add games Mey hasn't detected (one .exe per line).", -1, 20, 188, 250, 11
+    EDITTEXT    IDC_GAME_LIST, 20, 202, 188, 27, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON  "Add &game...", IDC_ADD_GAME, 214, 202, 58, 14, WS_TABSTOP
+
+    DEFPUSHBUTTON "Sa&ve", IDOK, 176, 248, 50, 15, WS_TABSTOP
+    PUSHBUTTON  "Cancel", IDCANCEL, 232, 248, 50, 15, WS_TABSTOP
+END

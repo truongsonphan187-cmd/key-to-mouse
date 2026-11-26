@@ -1,0 +1,16 @@
+# Build outputs
+/build/
+/dist/
+*.o
+*.obj
+*.exe
+*.pdb
+
+# Local Visual Studio files
+/.vs/
+*.user
+*.suo
+
+# Windows Explorer metadata
+Thumbs.db
+Desktop.ini
